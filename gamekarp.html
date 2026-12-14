@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Путь к успеху</title>
+<style>
+  :root{
+    --bg:#07090f;
+    --panel:rgba(18,24,38,.78);
+    --line:rgba(255,255,255,.09);
+    --txt:#e8edf5;
+    --dim:#8a94a8;
+    --accent:#7c5cff;
+    --accent2:#00e0c6;
+    --gold:#f5c451;
+    --danger:#ff4d6d;
+    --ok:#3ddc84;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0;}
+  html,body{height:100%; overflow:hidden;}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    user-select:none; -webkit-font-smoothing:antialiased;
+  }
+  #app{position:relative; width:100%; height:100%; max-width:620px; overflow:hidden;}
+
+  /* ===== ЖИВОЙ ФОН ===== */
+  .bg{
+    position:absolute; inset:0;
+    background:linear-gradient(130deg,#07090f,#0d1120,#0a0f1a,#080a12);
+    background-size:400% 400%;
+    animation:bgShift 22s ease-in-out infinite;
+  }
+  @keyframes bgShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  .orb{position:absolute; border-radius:50%; filter:blur(70px); opacity:.6;
+    mix-blend-mode:screen;
+    animation:float 16s ease-in-out infinite alternate;}
+  .orb.a{width:300px;height:300px;background:#7c5cff;top:-100px;left:-80px;
+    animation:float 16s ease-in-out infinite alternate, hue 12s linear infinite;}
+  .orb.b{width:260px;height:260px;background:#00e0c6;bottom:-90px;right:-70px;
+    animation:float 14s ease-in-out infinite alternate, hue 10s linear infinite; animation-delay:-7s;}
+  .orb.c{width:220px;height:220px;background:#ff4d6d;top:35%;right:-90px;opacity:.32;
+    animation:float 18s ease-in-out infinite alternate, hue 14s linear infinite; animation-delay:-3s;}
+  .orb.d{width:200px;height:200px;background:#f5c451;bottom:20%;left:-80px;opacity:.28;
+    animation:float 20s ease-in-out infinite alternate, hue 16s linear infinite; animation-delay:-5s;}
+  @keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,26px) scale(1.2)}}
+  @keyframes hue{from{filter:blur(70px) hue-rotate(0deg)}to{filter:blur(70px) hue-rotate(360deg)}}
+  .grid{
+    position:absolute; inset:0; opacity:.35;
+    background-image:
+      linear-gradient(rgba(124,92,255,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,255,.10) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at 50% 40%, #000 20%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 40%, #000 20%, transparent 80%);
+    animation:gridmove 18s linear infinite;
+  }
+  @keyframes gridmove{from{background-position:0 0}to{background-position:44px 44px}}
+  .scan{
+    position:absolute; inset:0; pointer-events:none; opacity:.05;
+    background:repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px);
+    animation:scanmove 8s linear infinite;
+  }
+  @keyframes scanmove{from{transform:translateY(0)}to{transform:translateY(6px)}}
+  .particle{position:absolute; width:3px; height:3px; border-radius:50%;
+    background:rgba(255,255,255,.6);
+    animation:rise linear infinite; pointer-events:none;}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0); opacity:0}
+    10%{opacity:.8}
+    100%{transform:translateY(-110vh) translateX(30px); opacity:0}
+  }
+
+  /* ===== ЭКРАНЫ ===== */
+  .screen{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    padding:28px 22px; gap:16px;
+    opacity:0; pointer-events:none; visibility:hidden;
+    transition:opacity .5s ease, transform .5s ease;
+    transform:translateY(14px); z-index:2;
+  }
+  .screen.on{opacity:1; pointer-events:auto; visibility:visible; transform:none;}
+
+  #s-settings{
+    background:linear-gradient(180deg, rgba(7,9,15,.96), rgba(7,9,15,.98));
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    z-index:40; justify-content:center;
+  }
+
+  .logo{font-size:11px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--accent2); font-weight:700; margin-bottom:2px;}
+  h1{font-size:clamp(28px,8vw,44px); font-weight:800; line-height:1.04;
+    letter-spacing:-1px;
+    background:linear-gradient(120deg,#fff 0%,#b8a6ff 50%,#7c5cff 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  .sub{color:var(--dim); font-size:14px; line-height:1.55;}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px;
+    padding:20px; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  /* ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ ===== */
+  .typeText{font-size:16px; line-height:1.72; color:var(--txt); min-height:130px;}
+  .typeText p{margin:0 0 12px 0;}
+  .typeText .hl{color:var(--accent2); font-weight:600;}
+  .typeText .gold{color:var(--gold); font-weight:600;}
+  .typeText .bad{color:var(--danger); font-weight:600;}
+  .caret{display:inline-block; width:2px; height:1.1em; background:var(--accent2);
+    vertical-align:-2px; margin-left:2px; animation:blink .8s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ===== КНОПКИ ===== */
+  .choices{display:flex; flex-direction:column; gap:12px; margin-top:auto;}
+  .btn{
+    position:relative; width:100%; padding:16px 18px; cursor:pointer;
+    background:linear-gradient(135deg, rgba(124,92,255,.15), rgba(0,224,198,.06));
+    border:1px solid var(--line); border-radius:14px;
+    color:var(--txt); font-family:inherit; font-size:15px; font-weight:600;
+    text-align:left; overflow:hidden;
+    transition:transform .15s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .25s;
+  }
+  .btn:hover{border-color:rgba(124,92,255,.65);
+    box-shadow:0 0 0 1px rgba(124,92,255,.35), 0 10px 34px rgba(124,92,255,.28);
+    transform:translateY(-2px);}
+  .btn:active{transform:scale(.985);}
+  .btn::before{content:""; position:absolute; inset:0;
+    background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.15) 50%, transparent 70%);
+    transform:translateX(-120%); transition:transform .7s;}
+  .btn:hover::before{transform:translateX(120%);}
+  .btn .hint{display:block; font-size:12px; color:var(--dim); margin-top:4px; font-weight:400;}
+  .btn.danger{background:linear-gradient(135deg, rgba(255,77,109,.18), rgba(124,92,255,.06));}
+  .btn.danger:hover{border-color:rgba(255,77,109,.65);
+    box-shadow:0 0 0 1px rgba(255,77,109,.35), 0 10px 34px rgba(255,77,109,.28);}
+  .btn.good{background:linear-gradient(135deg, rgba(61,220,132,.15), rgba(0,224,198,.06));}
+  .btn.good:hover{border-color:rgba(61,220,132,.65);
+    box-shadow:0 0 0 1px rgba(61,220,132,.35), 0 10px 34px rgba(61,220,132,.28);}
+  .btn.center{text-align:center; width:auto; padding:14px 34px;}
+
+  /* ===== HUD ===== */
+  #gameHud{position:absolute; top:0; left:0; right:0; padding:16px 20px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; color:var(--dim); z-index:5; pointer-events:none;
+    font-weight:700; letter-spacing:.5px;}
+  #gameHud .score{color:var(--gold); font-size:16px; letter-spacing:1px;}
+
+  /* ===== ОБЩАЯ ОБЛАСТЬ ===== */
+  #gameArea{position:absolute; inset:0; z-index:1; touch-action:none; overflow:hidden;}
+
+  /* --- Игра 1: ЧЕСТНЫЙ --- */
+  #player{position:absolute; bottom:84px; width:48px; height:48px; margin-left:-24px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#b8a6ff,#7c5cff);
+    box-shadow:0 0 28px rgba(124,92,255,.85), 0 0 70px rgba(124,92,255,.4);
+    z-index:4; transition:left .05s linear;}
+  #player::after{content:""; position:absolute; inset:13px; background:rgba(255,255,255,.9); border-radius:6px;}
+  .obstacle{position:absolute; width:44px; height:44px; margin-left:-22px;
+    border-radius:12px;
+    background:linear-gradient(145deg,#ff4d6d,#8a1f38);
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 0 24px rgba(255,77,109,.75);
+    z-index:4; animation:spin 2.6s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .goodPick{position:absolute; width:30px; height:30px; margin-left:-15px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e9fff6, #3ddc84 60%, transparent 72%);
+    box-shadow:0 0 20px rgba(61,220,132,.95); z-index:4; animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+  /* --- Игра 2: ОПАСНЫЙ (Сделка с тенью) --- */
+  #playerDanger{position:absolute; bottom:84px; width:52px; height:52px; margin-left:-26px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffb3c1,#ff4d6d 60%,#8a1f38);
+    box-shadow:0 0 30px rgba(255,77,109,.9), 0 0 80px rgba(255,77,109,.45);
+    z-index:4; transition:left .05s linear;}
+  .moneyBag{position:absolute; width:40px; height:40px; margin-left:-20px;
+    border-radius:50% 50% 45% 45%;
+    background:radial-gradient(circle at 35% 30%, #fff2c0, #f5c451 55%, #b8860b);
+    border:2px solid #8a6d1f;
+    box-shadow:0 0 22px rgba(245,196,81,1);
+    z-index:4; animation:sway 1.2s ease-in-out infinite;}
+  @keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  .moneyBag::after{content:"$"; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    color:#5a4300; font-weight:900; font-size:18px; font-family:Arial,sans-serif;}
+  .debtPaper{position:absolute; width:38px; height:38px; margin-left:-19px;
+    border-radius:6px;
+    background:linear-gradient(145deg,#ffd6dd,#ff4d6d 60%,#8a1f38);
+    border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 0 22px rgba(255,77,109,.8);
+    z-index:4; animation:spin 2s linear infinite;}
+  .debtPaper::after{content:"!"; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:900; font-size:20px;}
+  .shadowGuy{position:absolute; width:64px; height:64px; margin-left:-32px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(20,20,30,.95) 30%, rgba(60,20,60,.7) 60%, transparent 75%);
+    box-shadow:0 0 30px rgba(80,20,80,.9), inset 0 0 20px rgba(0,0,0,.8);
+    z-index:5; animation:shadowPulse 1s infinite;}
+  .shadowGuy::after{content:"☠"; position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    color:#ff4d6d; font-size:24px; text-shadow:0 0 10px #ff4d6d;}
+  @keyframes shadowPulse{0%,100%{transform:scale(1); opacity:.95}50%{transform:scale(1.1); opacity:1}}
+
+  /* --- Игра 3: КАК У ВСЕХ (ритм) --- */
+  #rhythmWrap{position:absolute; inset:0; z-index:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:26px; padding:80px 24px 40px;}
+  #rhythmBar{position:relative; width:100%; max-width:420px; height:70px;
+    border-radius:16px; background:rgba(255,255,255,.06);
+    border:1px solid var(--line); overflow:hidden;}
+  #rhythmTarget{position:absolute; top:0; bottom:0; width:64px; margin-left:-32px;
+    background:linear-gradient(180deg, rgba(61,220,132,.35), rgba(0,224,198,.2));
+    border-left:2px solid var(--ok); border-right:2px solid var(--ok);
+    box-shadow:0 0 24px rgba(61,220,132,.5); transition:left .05s linear;}
+  #rhythmMarker{position:absolute; top:-8px; bottom:-8px; width:6px; margin-left:-3px;
+    background:#fff; border-radius:3px; box-shadow:0 0 18px #fff; transition:left .03s linear;}
+  #rhythmHint{color:var(--dim); font-size:14px; text-align:center; max-width:360px; line-height:1.5;}
+  #rhythmTapBtn{
+    position:relative; width:100%; max-width:420px; padding:22px;
+    border-radius:16px; cursor:pointer; font-family:inherit; font-size:18px; font-weight:800;
+    color:#fff; letter-spacing:1px;
+    background:linear-gradient(135deg, rgba(124,92,255,.5), rgba(0,224,198,.35));
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 10px 40px rgba(124,92,255,.4);
+    transition:transform .08s, box-shadow .2s;
+  }
+  #rhythmTapBtn:active{transform:scale(.97); box-shadow:0 0 0 2px rgba(255,255,255,.4), 0 6px 26px rgba(124,92,255,.6);}
+  #rhythmTapBtn.hit{animation:hitFlash .25s;}
+  @keyframes hitFlash{0%{box-shadow:0 0 0 4px rgba(61,220,132,.8), 0 0 40px rgba(61,220,132,.6)}100%{box-shadow:0 10px 40px rgba(124,92,255,.4)}}
+  #rhythmTapBtn.miss{animation:missFlash .25s;}
+  @keyframes missFlash{0%{box-shadow:0 0 0 4px rgba(255,77,109,.8), 0 0 40px rgba(255,77,109,.6)}100%{box-shadow:0 10px 40px rgba(124,92,255,.4)}}
+
+  /* ===== ОВЕРЛЕЙ ===== */
+  #gameOverlay{position:absolute; inset:0; z-index:10;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:20px; text-align:center; padding:34px;
+    background:rgba(7,9,15,.88); backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    opacity:0; pointer-events:none; transition:opacity .45s;}
+  #gameOverlay.on{opacity:1; pointer-events:auto;}
+  #gameOverlay h2{font-size:26px; font-weight:800; letter-spacing:-.5px;
+    background:linear-gradient(120deg,#fff,#b8a6ff);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  #gameOverlay p{color:var(--dim); max-width:360px; line-height:1.6; font-size:14px;}
+
+  /* ===== ПРОГРЕСС ===== */
+  .progress{display:flex; gap:7px; align-items:center;}
+  .progress span{width:9px; height:9px; border-radius:50%;
+    background:rgba(255,255,255,.16); transition:background .4s, box-shadow .4s;}
+  .progress span.active{background:var(--accent2); box-shadow:0 0 12px var(--accent2);}
+
+  /* ===== ФИНАЛ ===== */
+  #endText{white-space:pre-wrap; line-height:1.75; font-size:15px;}
+
+  /* ===== НАСТРОЙКИ ===== */
+  #settingsBtn{position:absolute; top:16px; right:16px; z-index:20;
+    width:42px; height:42px; border-radius:12px; cursor:pointer;
+    background:var(--panel); border:1px solid var(--line);
+    color:var(--txt); font-size:18px; display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    transition:border-color .2s, transform .15s;}
+  #settingsBtn:hover{border-color:var(--accent2);}
+  #settingsBtn:active{transform:scale(.94);}
+
+  .settingRow{display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0; border-bottom:1px solid var(--line);}
+  .settingRow:last-child{border-bottom:none;}
+  .settingLabel{font-size:15px; font-weight:600;}
+  .settingLabel small{display:block; color:var(--dim); font-weight:400; font-size:12px; margin-top:3px;}
+  .switch{position:relative; width:52px; height:30px; border-radius:15px;
+    background:rgba(255,255,255,.14); cursor:pointer; transition:background .25s; flex-shrink:0;}
+  .switch.on{background:var(--accent2);}
+  .switch::after{content:""; position:absolute; top:3px; left:3px;
+    width:24px; height:24px; border-radius:50%; background:#fff;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1);}
+  .switch.on::after{transform:translateX(22px);}
+
+  .flash{position:absolute; inset:0; background:#ff4d6d; opacity:0; z-index:8;
+    pointer-events:none; animation:flashAnim .4s ease-out;}
+  @keyframes flashAnim{0%{opacity:.55}100%{opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bg"></div>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+  <div class="orb d"></div>
+  <div class="grid"></div>
+  <div class="scan"></div>
+  <div id="particles"></div>
+
+  <button id="settingsBtn" onclick="openSettings()" title="Настройки">⚙️</button>
+
+  <!-- ТИТУЛ -->
+  <div class="screen on" id="s-intro">
+    <div style="margin-top:13vh"></div>
+    <div class="logo">Интерактивная история</div>
+    <h1>Путь к успеху</h1>
+    <p class="sub">Ты — Паша Карпов. Обычный парень из унылого городка. Однажды ты решаешь всё изменить. Но каждый выбор ведёт к своей судьбе.</p>
+    <div class="choices">
+      <button class="btn" onclick="startMeet()">
+        Начать
+        <span class="hint">Приключение с ветвлением сюжета</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ВСТРЕЧА -->
+  <div class="screen" id="s-meet">
+    <div class="progress"><span class="active"></span><span></span><span></span><span></span></div>
+    <div class="card" style="flex:1; overflow-y:auto;">
+      <div class="typeText" id="meetText"></div>
+    </div>
+    <div class="choices">
+      <button class="btn" id="meetNext" onclick="nextMeet()" style="display:none">Дальше</button>
+    </div>
+  </div>
+
+  <!-- ВЫБОР ПУТИ -->
+  <div class="screen" id="s-choose">
+    <div class="progress"><span class="active"></span><span></span><span></span><span></span></div>
+    <div class="logo">Развилка</div>
+    <h1>Каким путём?</h1>
+    <p class="sub">Вы с Иваном решаете, как начать свой стартап. Три дороги — три судьбы.</p>
+    <div class="choices">
+      <button class="btn good" onclick="choosePath('honest')">
+        ✅ Честный путь
+        <span class="hint">Упорный труд, но без гарантий</span>
+      </button>
+      <button class="btn danger" onclick="choosePath('danger')">
+        🔥 Опасный путь
+        <span class="hint">Быстрые деньги, высокий риск</span>
+      </button>
+      <button class="btn" onclick="choosePath('normal')">
+        🚶 Путь как у всех
+        <span class="hint">Пойти проторенной дорогой</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- СЮЖЕТ -->
+  <div class="screen" id="s-story">
+    <div class="progress"><span class="active"></span><span></span><span></span><span></span></div>
+    <div class="card" style="flex:1; overflow-y:auto;">
+      <div class="typeText" id="storyText"></div>
+    </div>
+    <div class="choices">
+      <button class="btn" id="storyNext" onclick="nextStory()" style="display:none">Дальше</button>
+    </div>
+  </div>
+
+  <!-- МИНИ-ИГРА -->
+  <div class="screen" id="s-game" style="padding:0;">
+    <div id="gameArea"></div>
+    <div id="gameHud">
+      <span id="hudPath">—</span>
+      <span class="score">✦ <span id="hudScore">0</span></span>
+    </div>
+    <div id="gameOverlay">
+      <h2 id="overTitle">Испытание</h2>
+      <p id="overText"></p>
+      <button class="btn center" id="overBtn" onclick="afterGame()">Начать</button>
+    </div>
+  </div>
+
+  <!-- ФИНАЛ -->
+  <div class="screen" id="s-end">
+    <div style="margin-top:6vh"></div>
+    <div class="logo">Финал</div>
+    <h1 id="endTitle">Конец</h1>
+    <div class="card" style="flex:1; overflow-y:auto;">
+      <p id="endText"></p>
+    </div>
+    <div class="choices">
+      <button class="btn" onclick="backToChoose()">
+        К выбору пути
+        <span class="hint">Попробовать другой путь</span>
+      </button>
+      <button class="btn" onclick="backToStart()">
+        В начало
+        <span class="hint">Полный сброс, с самого начала</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- НАСТРОЙКИ -->
+  <div class="screen" id="s-settings">
+    <div class="logo">Настройки</div>
+    <h1>Параметры</h1>
+    <div class="card">
+      <div class="settingRow">
+        <div class="settingLabel">Музыка
+          <small>Фоновая мелодия</small>
+        </div>
+        <div class="switch on" id="swMusic" onclick="toggleSetting('music')"></div>
+      </div>
+      <div class="settingRow">
+        <div class="settingLabel">Звуки
+          <small>Клики, подбор, победа</small>
+        </div>
+        <div class="switch on" id="swSfx" onclick="toggleSetting('sfx')"></div>
+      </div>
+    </div>
+    <div class="choices">
+      <button class="btn center" onclick="closeSettings()">Назад</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ЧАСТИЦЫ
+   ============================================================ */
+(function(){
+  const box=document.getElementById('particles');
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    p.style.left=(Math.random()*100)+'%';
+    p.style.bottom='-10px';
+    p.style.animationDuration=(8+Math.random()*10)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.opacity=(0.3+Math.random()*0.5);
+    box.appendChild(p);
+  }
+})();
+
+/* ============================================================
+   НАСТРОЙКИ
+   ============================================================ */
+const settings={music:true, sfx:true};
+function toggleSetting(key){
+  settings[key]=!settings[key];
+  const el=document.getElementById(key==='music'?'swMusic':'swSfx');
+  el.classList.toggle('on', settings[key]);
+  playClick();
+  if(key==='music'){
+    if(settings.music) startBgm(); else stopBgm();
+  }
+}
+function openSettings(){
+  playClick();
+  document.getElementById('s-settings').classList.add('on');
+  document.querySelectorAll('.screen.on').forEach(el=>{
+    if(el.id!=='s-settings') el.classList.remove('on');
+  });
+}
+function closeSettings(){
+  playClick();
+  document.getElementById('s-settings').classList.remove('on');
+  document.getElementById('s-intro').classList.add('on');
+}
+
+/* ============================================================
+   ЗВУК
+   ============================================================ */
+let audioCtx=null, bgmRunning=false, bgmTimer=null;
+function initAudio(){
+  if(audioCtx) return;
+  try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+}
+function playTone(freq, dur, type='sine', vol=0.12, delay=0){
+  if(!settings.sfx||!audioCtx) return;
+  const t=audioCtx.currentTime+delay;
+  const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+dur+0.05);
+}
+function playPickup(){ playTone(880,0.12,'sine',0.14); playTone(1320,0.14,'sine',0.08,0.05); }
+function playHit(){ playTone(110,0.35,'sawtooth',0.22); playTone(70,0.4,'square',0.16,0.05); }
+function playClick(){ playTone(520,0.06,'triangle',0.08); }
+function playWin(){ [523,659,784,1047].forEach((f,i)=>playTone(f,0.25,'sine',0.12,i*0.09)); }
+function playLose(){ [392,330,262,196].forEach((f,i)=>playTone(f,0.3,'sawtooth',0.1,i*0.12)); }
+function playHitRhythm(){ playTone(700,0.1,'triangle',0.16); }
+function playMissRhythm(){ playTone(140,0.25,'sawtooth',0.18); }
+
+const MELODY_SCALE=[261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+let melodyStep=0, padNodes=null;
+function startBgm(){
+  if(!audioCtx || bgmRunning) return;
+  if(!settings.music) return;
+  bgmRunning=true;
+  const padGain=audioCtx.createGain(); padGain.gain.value=0.035; padGain.connect(audioCtx.destination);
+  const padFreqs=[130.81, 164.81, 196.00, 261.63];
+  const padList=[];
+  padFreqs.forEach((f,i)=>{
+    const o=audioCtx.createOscillator(); o.type='sine'; o.frequency.value=f;
+    const g=audioCtx.createGain(); g.gain.value=0.25;
+    const lfo=audioCtx.createOscillator(); lfo.type='sine'; lfo.frequency.value=0.1+i*0.04;
+    const lfoG=audioCtx.createGain(); lfoG.gain.value=0.15;
+    lfo.connect(lfoG); lfoG.connect(g.gain); lfo.start();
+    o.connect(g); g.connect(padGain); o.start();
+    padList.push({o,g,lfo});
+  });
+  padNodes={padGain,padList};
+  melodyStep=0;
+  const noteDur=0.42;
+  bgmTimer=setInterval(()=>{
+    if(!bgmRunning||!settings.music) return;
+    const pattern=[0,2,4,6,7,6,4,2];
+    const idx=pattern[melodyStep%pattern.length];
+    const freq=MELODY_SCALE[idx];
+    const t=audioCtx.currentTime;
+    const o=audioCtx.createOscillator(); o.type='triangle'; o.frequency.value=freq;
+    const g=audioCtx.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(0.08,t+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+noteDur*0.95);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+noteDur);
+    const o2=audioCtx.createOscillator(); o2.type='sine'; o2.frequency.value=freq*2;
+    const g2=audioCtx.createGain();
+    g2.gain.setValueAtTime(0,t);
+    g2.gain.linearRampToValueAtTime(0.025,t+0.03);
+    g2.gain.exponentialRampToValueAtTime(0.0001,t+noteDur*0.8);
+    o2.connect(g2); g2.connect(audioCtx.destination);
+    o2.start(t); o2.stop(t+noteDur);
+    melodyStep++;
+  }, 420);
+}
+function stopBgm(){
+  if(!bgmRunning) return;
+  bgmRunning=false;
+  if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; }
+  if(padNodes){
+    try{
+      padNodes.padList.forEach(n=>{ n.o.stop(); n.lfo.stop(); });
+      padNodes.padGain.disconnect();
+    }catch(e){}
+    padNodes=null;
+  }
+}
+
+/* ============================================================
+   НАВИГАЦИЯ
+   ============================================================ */
+let current='s-intro';
+function go(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('on'));
+  const el=document.getElementById(id);
+  if(el){
+    el.classList.add('on');
+    el.style.animation='none'; void el.offsetWidth;
+  }
+  current=id;
+}
+
+/* ============================================================
+   ПЕЧАТАЮЩИЙСЯ ТЕКСТ
+   ============================================================ */
+let typeTimer=null;
+function parseAndType(container, text, speed, onDone){
+  container.innerHTML='';
+  const caret=document.createElement('span');
+  caret.className='caret';
+  container.appendChild(caret);
+  let i=0;
+  const step=()=>{
+    if(i>=text.length){
+      caret.remove(); typeTimer=null;
+      if(onDone) onDone();
+      return;
+    }
+    const ch=text[i];
+    if(ch==='<'){
+      const end=text.indexOf('>',i);
+      if(end!==-1){
+        const tag=text.slice(i,end+1);
+        const closeMap={'<hl>':'</hl>','<gold>':'</gold>','<bad>':'</bad>'};
+        const closeTag=closeMap[tag];
+        if(closeTag){
+          const closeIdx=text.indexOf(closeTag,end);
+          if(closeIdx!==-1){
+            const cls=tag.slice(1,-1);
+            const inner=text.slice(end+1,closeIdx);
+            const span=document.createElement('span');
+            span.className=cls; span.textContent=inner;
+            caret.before(span);
+            i=closeIdx+closeTag.length;
+            typeTimer=setTimeout(step, speed);
+            return;
+          }
+        }
+      }
+    }
+    caret.before(document.createTextNode(ch));
+    i++;
+    let delay=speed;
+    if(ch==='.'||ch==='!'||ch==='?') delay=speed*5;
+    else if(ch===','||ch==='—') delay=speed*2.5;
+    typeTimer=setTimeout(step, delay);
+  };
+  step();
+}
+function stopTyping(){
+  if(typeTimer){ clearTimeout(typeTimer); typeTimer=null; }
+}
+
+/* ============================================================
+   СЮЖЕТ: ВСТРЕЧА
+   ============================================================ */
+const meetLines=[
+  'Ты — <hl>Паша Карпов</hl>. Тебе <gold>24 года</gold>, за окном унылый городок, где время будто остановилось.',
+  'Сегодня к тебе зашёл лучший друг — <gold>Иван Гапонов</gold>. Вы сидите на кухне, пьёте чай и смотришь в окно.',
+  '— Слушай, Паша, — говорит Иван. — А что если нам <hl>начать своё дело</hl>? Свой стартап. Вырваться отсюда.',
+  'Ты смотришь на него. В глазах Ивана — огонь, которого ты не видел уже много лет.',
+  '— Давай, — отвечаешь ты. — Но с чего начать?'
+];
+let meetIdx=0;
+function startMeet(){
+  initAudio(); startBgm(); playClick();
+  meetIdx=0;
+  go('s-meet');
+  document.getElementById('meetText').innerHTML='';
+  document.getElementById('meetNext').style.display='none';
+  setTimeout(showMeetLine, 500);
+}
+function showMeetLine(){
+  const el=document.getElementById('meetText');
+  const btn=document.getElementById('meetNext');
+  btn.style.display='none';
+  if(meetIdx>=meetLines.length){ go('s-choose'); return; }
+  const p=document.createElement('p');
+  el.appendChild(p);
+  parseAndType(p, meetLines[meetIdx], 24, ()=>{
+    btn.style.display='block';
+    btn.textContent = meetIdx>=meetLines.length-1 ? 'Выбрать путь' : 'Дальше';
+  });
+}
+function nextMeet(){
+  playClick();
+  meetIdx++;
+  showMeetLine();
+}
+
+/* ============================================================
+   ПУТИ
+   ============================================================ */
+let pathKey=null;
+const PATHS={
+  honest:{
+    name:'Честный путь',
+    gameType:'honest',
+    storyBefore:[
+      'Вы с Иваном садитесь за стол и начинаете <hl>придумывать идеи</hl>. Неделя, месяц, другой — вы перебираете всё: доставку, ремонт, онлайн-магазин.',
+      'Вы делаете <gold>первые робкие попытки</gold>: рисуете логотипы, считаете бюджет, ищете клиентов. Но каждый раз что-то останавливает.',
+      '— А если не получится? — спрашиваешь ты. — А если потеряем всё?',
+      'Иван пожимает плечами. Вы <bad>боитесь рисковать</bad>. Страх сильнее мечты.',
+      'Но сегодня ты решаешь: хватит ждать. Ты выходишь на улицу — ищешь возможности, которых раньше боялся.',
+      'Собирай <gold>возможности</gold> и уклоняйся от <bad>сомнений</bad>. Цель — 10.'
+    ],
+    gameBrief:'Уклоняйся от красных сомнений и собирай зелёные возможности. Цель — 10.',
+    winText:'Ты собираешь достаточно возможностей. Впервые за долгое время вы с Иваном решаетесь на настоящий шаг.',
+    loseText:'Сомнения побеждают. Вы снова откладываете мечту на потом.',
+    storyAfterWin:[
+      'Ты возвращаешься домой с горящими глазами. В руках — <hl>блокнот с планом</hl>.',
+      '— Иван, — говоришь ты. — Я понял. Мы начнём с малого. Мастерская по ремонту техники. Без кредитов, без риска, но каждый день — вперёд.',
+      'Иван кивает. Впервые за годы вы <gold>делаете первый шаг</gold>.',
+      'Месяц за месяцем вы работаете. Клиенты идут. Ошибки случаются, но вы учитесь.',
+      'Через год у вас <hl>своя мастерская</hl>. Через три — сеть по городу. Ты не стал миллионером, но ты <gold>вырвался</gold>.',
+      'А главное — ты сделал это честно. Иван стоит рядом, и вы оба знаете: это только начало.'
+    ],
+    storyAfterLose:[
+      'Ты возвращаешься домой разбитым. Возможности ускользнули, сомнения победили.',
+      '— Ничего, Паша, — говорит Иван. — В следующий раз.',
+      'Но «следующего раза» может не быть. Ты это чувствуешь. <bad>Время уходит.</bad>',
+      'Ты садишься за стол и снова открываешь блокнот. Идеи остаются на бумаге. Пока что.'
+    ]
+  },
+  danger:{
+    name:'Опасный путь',
+    gameType:'danger',
+    storyBefore:[
+      '— Есть другой вариант, — тихо говорит Иван. — <hl>Быстрые деньги</hl>. Но есть риск.',
+      'Вы связываетесь с тёмными людьми из соседнего района. Они дают вам <gold>стартовый капитал</gold> — но с условиями.',
+      'Первые месяцы всё идёт хорошо. Деньги текут рекой. Вы открываете своё дело, покупаете машины, снимаете квартиру в центре.',
+      'Но однажды ночью раздаётся <bad>звонок</bad>. Долг нужно вернуть. С процентами. Или будет плохо.',
+      'Ты выходишь на тёмную улицу. С неба падают <gold>мешки с деньгами</gold>, но среди них — <bad>долговые расписки</bad> и <bad>тёмные люди</bad>, которые рыщут по улице.',
+      'Собирай деньги, избегай расписок и тёмных людей. Цель — 12 мешков. Одно касание — провал.'
+    ],
+    gameBrief:'Лови падающие мешки с деньгами, избегай долговых расписок и уворачивайся от тёмных людей. Цель — 12 мешков. Чем больше собрал — тем быстрее всё падает.',
+    winText:'Ты успеваешь собрать деньги и расплатиться. Опасный путь отпускает тебя — но навсегда оставляет шрам.',
+    loseText:'Ты не успеваешь. Тёмные люди находят тебя. Опасный путь заканчивается там, где начинается расплата.',
+    storyAfterWin:[
+      'Ты кладёшь деньги на стол. Тёмные люди пересчитывают, усмехаются и уходят.',
+      '— Всё, Паша, — выдыхает Иван. — Мы свободны.',
+      'Но ты знаешь: <hl>такие связи не отпускают просто так</hl>. Ты вырвался, но шрам остался.',
+      'Вы уезжаете из города. Начинаете всё с нуля, но уже <gold>по-другому</gold> — с опытом, который не купишь.',
+      'Через несколько лет у вас своё дело. Не миллионы, но <hl>своё</hl>. И ты больше никогда не берёшь деньги у тёмных людей.',
+      'Ты усвоил урок: <gold>опасный путь</gold> — это не про деньги. Это про то, чем ты готов заплатить.'
+    ],
+    storyAfterLose:[
+      'Ты не успеваешь. Тёмные люди находят тебя у подъезда.',
+      '— Долг, Паша. Ты же помнишь условия.',
+      'Ты отдаёшь всё: машину, квартиру, дело. Иван пытается помочь, но <bad>долг слишком велик</bad>.',
+      'Вы остаётесь ни с чем. Город снова становится серым. Но теперь ты знаешь: <hl>опасный путь</hl> не прощает ошибок.',
+      'Ты садишься на кухне с Иваном. Чай остыл. Впереди — пустота. Но, может быть, это шанс начать <gold>по-настоящему</gold>.'
+    ]
+  },
+  normal:{
+    name:'Путь как у всех',
+    gameType:'normal',
+    storyBefore:[
+      'Вы решаете <hl>не рисковать</hl>. Идти как все: найти работу, жить по средствам, откладывать по чуть-чуть.',
+      'Вы живёте свою обычную жизнь — <gold>от зарплаты до зарплаты</gold>. Вы были даже чуть хуже, чем среднестатистическая семья.',
+      'Через <hl>5 лет</hl> после сокращения вашей должности вы оба ушли работать на завод, который и так разорялся. Были моменты, когда зарплату и вовсе не платили.',
+      'В возрасте <gold>53 лет</gold> ты, Паша Карпов, умер от инфаркта. Это случилось, когда ты прогуливался по городу, как это у тебя обычно бывает — обходя все улицы и осматривая каждый уголок.',
+      'Вдруг ты увидел <hl>молодых красивых фури-клин-герл альтушек-анимешек</hl>. Из-за того, что у тебя не было жены и ты был девственник, ты настолько сильно погрузился взглядом в них, так взбудоражился, что твоё сердце уже и не выдержало.',
+      'На твои похороны был только твой лучший друг, на <gold>834 месте</gold> — Иван Гапонов, который стоял до утра следующего дня у твоей могилы и вспоминал все прекрасные времена, проведённые вместе.',
+      'Иван Гапонов продолжил дальше работать всё на том же заводе, вспоминая, как вы с Пашей в молодые ваши времена думали о том, как стать лучше, как стать успешнее и как достигнуть хоть чего-то. Но ни этого унылого городка, который вас окружал и с каждым годом становился всё тусклее и тусклее, — так же как и его надежды на эти планы.',
+      'Но прежде чем всё это случится — ты стоишь в начале дороги. Ритм жизни задаёт свой темп. <hl>Попадай в такт</hl>, чтобы не сбиться с колеи. Цель — 10 попаданий.'
+    ],
+    gameBrief:'Лови ритм: нажимай, когда белый маркер в зелёной зоне. Промах — потеря. Цель — 10 попаданий.',
+    winText:'Ты держишь ритм. Впервые за долгое время ты чувствуешь, что жизнь в твоих руках.',
+    loseText:'Ты сбиваешься с ритма. Рутина затягивает тебя обратно.',
+    storyAfterWin:[
+      'Ты возвращаешься домой с <hl>ритмом в сердце</hl>. Впервые за долгое время ты чувствуешь, что можешь что-то изменить.',
+      '— Иван, — говоришь ты. — А что если... попробовать? По-настоящему.',
+      'Иван смотрит на тебя. В его глазах — <gold>тот самый огонь</gold>, который ты видел много лет назад.',
+      'Вы садитесь за стол и начинаете <hl>сначала</hl>. Но теперь — не боясь. Потому что ты знаешь: даже если не получится, ты хотя бы попробовал.',
+      'Город всё так же сер. Но внутри тебя что-то <gold>изменилось</gold>. И это — только начало.'
+    ],
+    storyAfterLose:[
+      'Ты сбиваешься с ритма. Дни сливаются в серую ленту.',
+      '— Ничего, Паша, — говорит Иван. — В следующий раз.',
+      'Но «следующего раза» может не быть. Ты это чувствуешь. <bad>Время уходит.</bad>',
+      'Ты садишься за стол и снова открываешь блокнот. Мечты остаются на бумаге. Пока что.'
+    ]
+  }
+};
+
+function choosePath(k){
+  playClick();
+  pathKey=k;
+  const p=PATHS[k];
+  document.getElementById('hudPath').textContent=p.name;
+  document.getElementById('hudScore').textContent='0';
+  showStory();
+}
+
+/* ============================================================
+   СЮЖЕТ
+   ============================================================ */
+let storyIdx=0, storyLines=[], storyPhase='';
+function showStory(){
+  const p=PATHS[pathKey];
+  storyLines=p.storyBefore;
+  storyPhase='beforeGame';
+  storyIdx=0;
+  go('s-story');
+  document.getElementById('storyText').innerHTML='';
+  document.getElementById('storyNext').style.display='none';
+  setTimeout(showStoryLine, 450);
+}
+function showStoryLine(){
+  const el=document.getElementById('storyText');
+  const btn=document.getElementById('storyNext');
+  btn.style.display='none';
+  if(storyIdx>=storyLines.length){
+    if(storyPhase==='beforeGame'){
+      startPathGame();
+    } else if(storyPhase==='afterGame'){
+      showEnd();
+    }
+    return;
+  }
+  const p=document.createElement('p');
+  el.appendChild(p);
+  el.scrollTop=el.scrollHeight;
+  parseAndType(p, storyLines[storyIdx], 22, ()=>{
+    btn.style.display='block';
+    const isLast=storyIdx>=storyLines.length-1;
+    btn.textContent = isLast ? (storyPhase==='beforeGame' ? 'Начать испытание' : 'Завершить') : 'Дальше';
+    el.scrollTop=el.scrollHeight;
+  });
+}
+function nextStory(){
+  playClick();
+  storyIdx++;
+  showStoryLine();
+}
+
+/* ============================================================
+   МИНИ-ИГРЫ — три движка
+   ============================================================ */
+const area=document.getElementById('gameArea');
+
+let gs={
+  running:false, mode:'honest', score:0, targetScore:10,
+  raf:null, lastTs:0, win:false,
+  playerX:0.5, obstacles:[], picks:[], badZones:[], spawnTimer:0, pickTimer:0, speed:1,
+  playerEl:null,
+  // danger
+  shadowTimer:0,
+  // rhythm
+  rhythmPos:0, rhythmDir:1, rhythmTargetX:0.5, rhythmSpeed:0.55,
+  rhythmHits:0, rhythmMisses:0
+};
+
+function clearGameDOM(){
+  area.innerHTML='';
+  gs.obstacles=[]; gs.picks=[]; gs.badZones=[];
+  gs.playerEl=null;
+  document.getElementById('hudScore').textContent='0/'+gs.targetScore;
+}
+function resetGame(){
+  gs.running=false;
+  if(gs.raf){ cancelAnimationFrame(gs.raf); gs.raf=null; }
+  clearGameDOM();
+  const p=PATHS[pathKey];
+  gs.mode=p.gameType;
+  gs.score=0; gs.playerX=0.5;
+  gs.spawnTimer=0; gs.pickTimer=0; gs.shadowTimer=2.5;
+  if(gs.mode==='honest'){ gs.targetScore=10; gs.speed=1.0; }
+  else if(gs.mode==='danger'){ gs.targetScore=12; gs.speed=1.0; }
+  else if(gs.mode==='normal'){ gs.targetScore=10; gs.rhythmHits=0; gs.rhythmMisses=0; }
+  document.getElementById('hudScore').textContent='0/'+gs.targetScore;
+}
+
+/* ============================================================
+   ИГРА 1: ЧЕСТНЫЙ — уклонение + сбор
+   ============================================================ */
+function buildHonest(){
+  const pl=document.createElement('div');
+  pl.id='player';
+  area.appendChild(pl);
+  gs.playerEl=pl;
+  positionPlayer();
+  area.addEventListener('touchmove', honestTouchMove, {passive:false});
+  area.addEventListener('touchstart', honestTouchStart, {passive:true});
+  area.addEventListener('mousemove', honestMouseMove);
+}
+function removeHonestListeners(){
+  area.removeEventListener('touchmove', honestTouchMove);
+  area.removeEventListener('touchstart', honestTouchStart);
+  area.removeEventListener('mousemove', honestMouseMove);
+}
+function honestTouchMove(e){ if(!gs.running||gs.mode!=='honest') return; e.preventDefault(); setPlayerXFromClient(e.touches[0].clientX); }
+function honestTouchStart(e){ if(!gs.running||gs.mode!=='honest') return; setPlayerXFromClient(e.touches[0].clientX); }
+function honestMouseMove(e){ if(!gs.running||gs.mode!=='honest') return; setPlayerXFromClient(e.clientX); }
+function setPlayerXFromClient(clientX){
+  const rect=area.getBoundingClientRect();
+  let x=(clientX-rect.left)/rect.width;
+  x=Math.max(0.07,Math.min(0.93,x));
+  gs.playerX=x; positionPlayer();
+}
+function positionPlayer(){
+  if(!gs.playerEl) return;
+  const w=area.clientWidth;
+  gs.playerEl.style.left=(gs.playerX*w)+'px';
+}
+function honestSpawnObstacle(){
+  const el=document.createElement('div');
+  el.className='obstacle';
+  const w=area.clientWidth;
+  const x=30+Math.random()*(w-60);
+  el.style.left=x+'px'; el.style.top='-60px';
+  area.appendChild(el);
+  gs.obstacles.push({el,x,y:-60,vy:(200+Math.random()*70)*gs.speed});
+}
+function honestSpawnPick(){
+  const el=document.createElement('div');
+  el.className='goodPick';
+  const w=area.clientWidth;
+  const x=30+Math.random()*(w-60);
+  el.style.left=x+'px'; el.style.top='-60px';
+  area.appendChild(el);
+  gs.picks.push({el,x,y:-60,vy:(150+Math.random()*50)*gs.speed});
+}
+function honestLoop(ts){
+  if(!gs.running||gs.mode!=='honest') return;
+  const dt=Math.min(0.05,(ts-gs.lastTs)/1000);
+  gs.lastTs=ts;
+  const w=area.clientWidth, h=area.clientHeight;
+  const playerY=h-84-24;
+  gs.spawnTimer-=dt;
+  if(gs.spawnTimer<=0){
+    gs.spawnTimer=(0.62/gs.speed)*(0.7+Math.random()*0.6);
+    honestSpawnObstacle();
+  }
+  gs.pickTimer-=dt;
+  if(gs.pickTimer<=0){
+    gs.pickTimer=0.9+Math.random()*0.7;
+    honestSpawnPick();
+  }
+  for(let i=gs.obstacles.length-1;i>=0;i--){
+    const o=gs.obstacles[i];
+    o.y+=o.vy*dt; o.el.style.top=o.y+'px';
+    const dx=Math.abs(o.x-gs.playerX*w);
+    const dy=Math.abs(o.y+22-playerY);
+    if(dx<44 && dy<44){ o.el.remove(); gs.obstacles.splice(i,1); endGame(false); return; }
+    if(o.y>h+60){ o.el.remove(); gs.obstacles.splice(i,1); }
+  }
+  for(let i=gs.picks.length-1;i>=0;i--){
+    const pk=gs.picks[i];
+    pk.y+=pk.vy*dt; pk.el.style.top=pk.y+'px';
+    const dx=Math.abs(pk.x-gs.playerX*w);
+    const dy=Math.abs(pk.y+15-playerY);
+    if(dx<40 && dy<40){
+      pk.el.remove(); gs.picks.splice(i,1);
+      gs.score++; document.getElementById('hudScore').textContent=gs.score+'/'+gs.targetScore;
+      playPickup();
+      if(gs.score>=gs.targetScore){ endGame(true); return; }
+    } else if(pk.y>h+60){ pk.el.remove(); gs.picks.splice(i,1); }
+  }
+  gs.raf=requestAnimationFrame(honestLoop);
+}
+function startHonestGame(){
+  buildHonest();
+  gs.running=true; gs.lastTs=performance.now();
+  gs.raf=requestAnimationFrame(honestLoop);
+}
+
+/* ============================================================
+   ИГРА 2: ОПАСНЫЙ — «Сделка с тенью»
+   Лови мешки с деньгами, избегай расписок и тёмных людей.
+   ============================================================ */
+function buildDanger(){
+  const pl=document.createElement('div');
+  pl.id='playerDanger';
+  area.appendChild(pl);
+  gs.playerEl=pl;
+  positionPlayer();
+  area.addEventListener('touchmove', dangerTouchMove, {passive:false});
+  area.addEventListener('touchstart', dangerTouchStart, {passive:true});
+  area.addEventListener('mousemove', dangerMouseMove);
+}
+function removeDangerListeners(){
+  area.removeEventListener('touchmove', dangerTouchMove);
+  area.removeEventListener('touchstart', dangerTouchStart);
+  area.removeEventListener('mousemove', dangerMouseMove);
+}
+function dangerTouchMove(e){ if(!gs.running||gs.mode!=='danger') return; e.preventDefault(); setPlayerXFromClient(e.touches[0].clientX); }
+function dangerTouchStart(e){ if(!gs.running||gs.mode!=='danger') return; setPlayerXFromClient(e.touches[0].clientX); }
+function dangerMouseMove(e){ if(!gs.running||gs.mode!=='danger') return; setPlayerXFromClient(e.clientX); }
+
+function dangerSpawnMoney(){
+  const el=document.createElement('div');
+  el.className='moneyBag';
+  const w=area.clientWidth;
+  const x=30+Math.random()*(w-60);
+  el.style.left=x+'px'; el.style.top='-60px';
+  area.appendChild(el);
+  gs.picks.push({el,x,y:-60,vy:(140+Math.random()*50)*gs.speed});
+}
+function dangerSpawnDebt(){
+  const el=document.createElement('div');
+  el.className='debtPaper';
+  const w=area.clientWidth;
+  const x=30+Math.random()*(w-60);
+  el.style.left=x+'px'; el.style.top='-60px';
+  area.appendChild(el);
+  gs.obstacles.push({el,x,y:-60,vy:(170+Math.random()*60)*gs.speed});
+}
+function dangerSpawnShadow(){
+  const el=document.createElement('div');
+  el.className='shadowGuy';
+  const w=area.clientWidth;
+  const h=area.clientHeight;
+  // появляется сбоку и летит горизонтально поперёк экрана
+  const fromLeft=Math.random()<0.5;
+  const y=120+Math.random()*(h-280);
+  el.style.top=y+'px';
+  el.style.left=(fromLeft?-70:w+70)+'px';
+  area.appendChild(el);
+  const vx=(fromLeft?1:-1)*(220+Math.random()*80);
+  gs.badZones.push({el,x:fromLeft?-70:w+70,y,vy:0,vx});
+}
+function dangerLoop(ts){
+  if(!gs.running||gs.mode!=='danger') return;
+  const dt=Math.min(0.05,(ts-gs.lastTs)/1000);
+  gs.lastTs=ts;
+  const w=area.clientWidth, h=area.clientHeight;
+  const playerY=h-84-26;
+  // скорость растёт с каждым собранным мешком (жадность)
+  const greed=1+gs.score*0.04;
+
+  // спавн денег и расписок
+  gs.pickTimer-=dt;
+  if(gs.pickTimer<=0){
+    gs.pickTimer=(0.7+Math.random()*0.5)/greed;
+    dangerSpawnMoney();
+  }
+  gs.spawnTimer-=dt;
+  if(gs.spawnTimer<=0){
+    gs.spawnTimer=(0.8+Math.random()*0.6)/greed;
+    dangerSpawnDebt();
+  }
+  // тёмные люди появляются периодически
+  gs.shadowTimer-=dt;
+  if(gs.shadowTimer<=0){
+    gs.shadowTimer=(2.2+Math.random()*1.8)/greed;
+    dangerSpawnShadow();
+  }
+
+  // движение денег
+  for(let i=gs.picks.length-1;i>=0;i--){
+    const pk=gs.picks[i];
+    pk.y+=pk.vy*greed*dt; pk.el.style.top=pk.y+'px';
+    const dx=Math.abs(pk.x-gs.playerX*w);
+    const dy=Math.abs(pk.y+20-playerY);
+    if(dx<44 && dy<44){
+      pk.el.remove(); gs.picks.splice(i,1);
+      gs.score++; document.getElementById('hudScore').textContent=gs.score+'/'+gs.targetScore;
+      playPickup();
+      if(gs.score>=gs.targetScore){ endGame(true); return; }
+    } else if(pk.y>h+60){ pk.el.remove(); gs.picks.splice(i,1); }
+  }
+  // движение расписок
+  for(let i=gs.obstacles.length-1;i>=0;i--){
+    const o=gs.obstacles[i];
+    o.y+=o.vy*greed*dt; o.el.style.top=o.y+'px';
+    const dx=Math.abs(o.x-gs.playerX*w);
+    const dy=Math.abs(o.y+19-playerY);
+    if(dx<44 && dy<44){ o.el.remove(); gs.obstacles.splice(i,1); endGame(false); return; }
+    if(o.y>h+60){ o.el.remove(); gs.obstacles.splice(i,1); }
+  }
+  // движение тёмных людей (горизонтально)
+  for(let i=gs.badZones.length-1;i>=0;i--){
+    const z=gs.badZones[i];
+    z.x+=z.vx*dt; z.el.style.left=z.x+'px';
+    const dx=Math.abs(z.x-gs.playerX*w);
+    const dy=Math.abs(z.y+32-playerY);
+    if(dx<50 && dy<50){ z.el.remove(); gs.badZones.splice(i,1); endGame(false); return; }
+    if(z.x<-120 || z.x>w+120){ z.el.remove(); gs.badZones.splice(i,1); }
+  }
+  gs.raf=requestAnimationFrame(dangerLoop);
+}
+function startDangerGame(){
+  buildDanger();
+  gs.running=true; gs.lastTs=performance.now();
+  gs.raf=requestAnimationFrame(dangerLoop);
+}
+
+/* ============================================================
+   ИГРА 3: КАК У ВСЕХ — ритм
+   ============================================================ */
+let rhythmEls=null;
+function buildNormal(){
+  const wrap=document.createElement('div');
+  wrap.id='rhythmWrap';
+  wrap.innerHTML=`
+    <div id="rhythmHint">Нажимай, когда белый маркер в зелёной зоне. Промах — потеря. Цель — 10 попаданий.</div>
+    <div id="rhythmBar">
+      <div id="rhythmTarget"></div>
+      <div id="rhythmMarker"></div>
+    </div>
+    <button id="rhythmTapBtn">ЖМИ В ТАКТ</button>
+  `;
+  area.appendChild(wrap);
+  rhythmEls={
+    wrap,
+    bar:wrap.querySelector('#rhythmBar'),
+    target:wrap.querySelector('#rhythmTarget'),
+    marker:wrap.querySelector('#rhythmMarker'),
+    btn:wrap.querySelector('#rhythmTapBtn')
+  };
+  rhythmEls.btn.addEventListener('click', rhythmTap);
+  rhythmEls.btn.addEventListener('touchstart', e=>{ e.preventDefault(); rhythmTap(); }, {passive:false});
+  gs.rhythmTargetX=0.5;
+  gs.rhythmPos=0.5;
+  gs.rhythmDir=Math.random()<0.5?1:-1;
+  gs.rhythmSpeed=0.55;
+  gs.rhythmHits=0; gs.rhythmMisses=0;
+  positionRhythmTarget();
+  positionRhythmMarker();
+}
+function removeNormalDOM(){
+  if(rhythmEls){
+    if(rhythmEls.btn){
+      rhythmEls.btn.removeEventListener('click', rhythmTap);
+    }
+    rhythmEls.wrap.remove();
+    rhythmEls=null;
+  }
+}
+function positionRhythmTarget(){
+  if(!rhythmEls) return;
+  const w=rhythmEls.bar.clientWidth;
+  rhythmEls.target.style.left=(gs.rhythmTargetX*w)+'px';
+}
+function positionRhythmMarker(){
+  if(!rhythmEls) return;
+  const w=rhythmEls.bar.clientWidth;
+  rhythmEls.marker.style.left=(gs.rhythmPos*w)+'px';
+}
+function rhythmTap(){
+  if(!gs.running||gs.mode!=='normal') return;
+  const diff=Math.abs(gs.rhythmPos-gs.rhythmTargetX);
+  if(diff<0.12){
+    gs.score++; gs.rhythmHits++;
+    document.getElementById('hudScore').textContent=gs.score+'/'+gs.targetScore;
+    rhythmEls.btn.classList.remove('hit','miss'); void rhythmEls.btn.offsetWidth;
+    rhythmEls.btn.classList.add('hit');
+    playHitRhythm();
+    if(gs.score>=gs.targetScore){ endGame(true); return; }
+    gs.rhythmTargetX=0.15+Math.random()*0.7;
+    positionRhythmTarget();
+    gs.rhythmSpeed=Math.min(1.1, gs.rhythmSpeed+0.04);
+  } else {
+    gs.rhythmMisses++;
+    rhythmEls.btn.classList.remove('hit','miss'); void rhythmEls.btn.offsetWidth;
+    rhythmEls.btn.classList.add('miss');
+    playMissRhythm();
+    if(gs.rhythmMisses>=5){ endGame(false); return; }
+  }
+}
+function normalLoop(ts){
+  if(!gs.running||gs.mode!=='normal') return;
+  const dt=Math.min(0.05,(ts-gs.lastTs)/1000);
+  gs.lastTs=ts;
+  gs.rhythmPos+=gs.rhythmDir*gs.rhythmSpeed*dt;
+  if(gs.rhythmPos>1){ gs.rhythmPos=1; gs.rhythmDir=-1; }
+  if(gs.rhythmPos<0){ gs.rhythmPos=0; gs.rhythmDir=1; }
+  positionRhythmMarker();
+  gs.raf=requestAnimationFrame(normalLoop);
+}
+function startNormalGame(){
+  buildNormal();
+  gs.running=true; gs.lastTs=performance.now();
+  gs.raf=requestAnimationFrame(normalLoop);
+}
+
+/* ============================================================
+   ЗАПУСК / ОСТАНОВКА
+   ============================================================ */
+function startPathGame(){
+  const p=PATHS[pathKey];
+  document.getElementById('overTitle').textContent=p.name;
+  document.getElementById('overText').textContent=p.gameBrief;
+  document.getElementById('overBtn').textContent='Начать испытание';
+  document.getElementById('gameOverlay').classList.add('on');
+  resetGame();
+  go('s-game');
+}
+function startGame(){
+  resetGame();
+  if(gs.mode==='honest') startHonestGame();
+  else if(gs.mode==='danger') startDangerGame();
+  else if(gs.mode==='normal') startNormalGame();
+}
+function stopAllGameListeners(){
+  removeHonestListeners();
+  removeDangerListeners();
+  removeNormalDOM();
+}
+function endGame(win){
+  gs.running=false;
+  if(gs.raf){ cancelAnimationFrame(gs.raf); gs.raf=null; }
+  [...gs.obstacles,...gs.picks,...gs.badZones].forEach(o=>o.el.remove());
+  gs.obstacles=[]; gs.picks=[]; gs.badZones=[];
+  stopAllGameListeners();
+  gs.win=win;
+  if(win) playWin(); else playLose();
+  if(!win){
+    const f=document.createElement('div');
+    f.className='flash';
+    document.getElementById('app').appendChild(f);
+    setTimeout(()=>f.remove(),450);
+  }
+  const p=PATHS[pathKey];
+  document.getElementById('overTitle').textContent = win ? 'Испытание пройдено' : 'Испытание провалено';
+  let extra='';
+  if(gs.mode==='normal') extra=' Попаданий: '+gs.rhythmHits+', промахов: '+gs.rhythmMisses;
+  else extra=' Собрано: '+gs.score+'/'+gs.targetScore;
+  document.getElementById('overText').textContent = (win ? p.winText : p.loseText) + extra;
+  document.getElementById('overBtn').textContent = win ? 'Дальше по сюжету' : 'Повторить';
+  document.getElementById('gameOverlay').classList.add('on');
+}
+function afterGame(){
+  playClick();
+  document.getElementById('gameOverlay').classList.remove('on');
+  if(gs.win){
+    storyLines=PATHS[pathKey].storyAfterWin;
+    storyPhase='afterGame';
+    storyIdx=0;
+    go('s-story');
+    document.getElementById('storyText').innerHTML='';
+    document.getElementById('storyNext').style.display='none';
+    setTimeout(showStoryLine,450);
+  } else {
+    startGame();
+  }
+}
+
+/* ============================================================
+   ФИНАЛ
+   ============================================================ */
+function showEnd(){
+  const p=PATHS[pathKey];
+  document.getElementById('endTitle').textContent=p.name;
+  document.getElementById('endText').textContent=
+    pathKey==='normal'
+      ? 'Ты прожил жизнь, которую выбрал. Город всё так же сер, но в твоей памяти — моменты, которые никто не отнимет. Иван помнит. Этого достаточно.'
+      : p.winText;
+  go('s-end');
+}
+function backToChoose(){
+  playClick();
+  stopTyping();
+  if(gs.running){ gs.running=false; if(gs.raf) cancelAnimationFrame(gs.raf); }
+  document.getElementById('gameOverlay').classList.remove('on');
+  stopAllGameListeners();
+  clearGameDOM();
+  pathKey=null; gs.win=false;
+  storyIdx=0; storyLines=[]; storyPhase='';
+  document.getElementById('storyText').innerHTML='';
+  document.getElementById('endText').textContent='';
+  document.getElementById('storyNext').style.display='none';
+  go('s-choose');
+}
+function backToStart(){
+  playClick();
+  stopTyping();
+  if(gs.running){ gs.running=false; if(gs.raf) cancelAnimationFrame(gs.raf); }
+  document.getElementById('gameOverlay').classList.remove('on');
+  stopAllGameListeners();
+  clearGameDOM();
+  pathKey=null; gs.win=false;
+  document.getElementById('meetText').innerHTML='';
+  document.getElementById('storyText').innerHTML='';
+  document.getElementById('endText').textContent='';
+  document.getElementById('meetNext').style.display='none';
+  document.getElementById('storyNext').style.display='none';
+  meetIdx=0; storyIdx=0; storyLines=[]; storyPhase='';
+  go('s-intro');
+}
+
+/* ============================================================
+   СТАРТ
+   ============================================================ */
+document.addEventListener('touchstart', function once(){
+  initAudio(); startBgm();
+  document.removeEventListener('touchstart', once);
+},{once:true,passive:true});
+document.addEventListener('click', function once(){
+  initAudio(); startBgm();
+  document.removeEventListener('click', once);
+},{once:true});
+</script>
+</body>
+</html>
